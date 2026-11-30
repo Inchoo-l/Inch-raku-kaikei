@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#23395b">
-<title>学際 予算・売上計算アプリ</title>
+<title>学園祭の予算・売上計算アプリ</title>
 <style>
 /* ===== デザイントークン（藍＝のれん、山吹＝差し色） ===== */
 :root{
@@ -155,7 +155,7 @@ td .remove{min-height:36px;padding:6px 10px;font-size:.85rem;white-space:nowrap}
 </head>
 <body>
 <header class="site-head"><div class="wrap">
-<h1>学際 予算・売上計算アプリ</h1>
+<h1>学園祭の予算・売上計算アプリ</h1>
 <p class="lead">材料の必要量と商品の購入単位・単価から、購入パック数と材料費合計を自動計算します。</p>
 </div></header>
 <main class="wrap layout">
@@ -163,14 +163,14 @@ td .remove{min-height:36px;padding:6px 10px;font-size:.85rem;white-space:nowrap}
 <section class="panel" aria-labelledby="h-cond"><h2 id="h-cond">販売・予算条件</h2><div class="grid">
 <div><label for="price">販売価格</label><div class="with-unit"><input id="price" type="number" inputmode="decimal" min="0" placeholder="例：300" aria-describedby="price-u"><span class="unit" id="price-u">円／杯</span></div></div>
 <div><label for="cups">販売予定数</label><div class="with-unit"><input id="cups" type="number" inputmode="decimal" min="0" placeholder="例：120" aria-describedby="cups-u"><span class="unit" id="cups-u">杯</span></div></div>
-<div><label for="serving">1杯あたり量</label><div class="with-unit"><input id="serving" type="number" inputmode="decimal" min="0" placeholder="例：150" aria-describedby="serving-u"><span class="unit" id="serving-u">mL</span></div></div>
+<div><label for="serving">1杯あたりの量</label><div class="with-unit"><input id="serving" type="number" inputmode="decimal" min="0" placeholder="例：150" aria-describedby="serving-u"><span class="unit" id="serving-u">mL</span></div></div>
 <div><label for="hours">販売時間</label><div class="with-unit"><input id="hours" type="number" inputmode="decimal" min="0" step=".5" placeholder="例：6" aria-describedby="hours-u"><span class="unit" id="hours-u">時間</span></div></div>
 <div><label for="budget">使える予算</label><div class="with-unit"><input id="budget" type="number" inputmode="decimal" min="0" placeholder="例：15000" aria-describedby="budget-u"><span class="unit" id="budget-u">円</span></div></div>
 <div><label for="other">その他費用</label><div class="with-unit"><input id="other" type="number" inputmode="decimal" min="0" placeholder="例：500" aria-describedby="other-u"><span class="unit" id="other-u">円</span></div></div>
 <div><label for="waste">予備費・ロス率</label><div class="with-unit"><input id="waste" type="number" inputmode="decimal" min="0" max="100" placeholder="例：10" aria-describedby="waste-u"><span class="unit" id="waste-u">%</span></div></div>
 </div></section>
 <section class="panel" aria-labelledby="h-mat"><h2 id="h-mat">材料・購入単位</h2>
-<p class="hint">「必要量」はレシピで使う量、「1購入単位の内容量」は1袋・1本・1パックなどに入っている量です。必要量に足りるよう購入単位を切り上げ、購入金額を計算します。gとkg、mLとLは自動換算します。</p>
+<p class="hint">「必要量」はレシピで使う量、「1購入単位の内容量」は1袋・1本・1パックなどに入っている量です。必要量を満たすように購入数を切り上げ、購入金額を計算します。gとkg、mLとLは自動換算します。</p>
 <div class="table-wrap"><table><thead><tr><th>材料名</th><th>必要量</th><th>単位</th><th>1購入単位の内容量</th><th>購入単位</th><th>単価（円／購入単位）</th><th>購入数</th><th>購入合計（円）</th><th><span class="sr-only">操作</span></th></tr></thead><tbody id="materials"></tbody></table></div>
 <p class="empty-note">材料がまだありません。「＋ 材料を追加」で入力を始めるか、「サンプルを入力」で例を表示できます。</p>
 <div class="actions"><button id="add" class="primary" type="button">＋ 材料を追加</button><button id="sample" class="secondary" type="button">サンプルを入力</button></div>
@@ -187,14 +187,14 @@ td .remove{min-height:36px;padding:6px 10px;font-size:.85rem;white-space:nowrap}
 <div class="metric total"><span>予想利益（売上−購入費等）</span><strong id="profit">—</strong></div>
 </div>
 <div class="lines minor">
-<div class="metric"><span>1杯あたり費用（概算）</span><strong id="unitCost">—</strong></div>
+<div class="metric"><span>1杯あたりの費用（概算）</span><strong id="unitCost">—</strong></div>
 <div class="metric"><span>損益分岐点（杯）</span><strong id="breakEven">—</strong></div>
 <div class="metric"><span>必要な総量</span><strong id="volume">—</strong></div>
 <div class="metric"><span>目標販売ペース</span><strong id="pace">—</strong></div>
 </div>
 <div class="actions"><button id="exportJson" class="secondary" type="button">JSONファイルに保存</button><button id="importJson" class="secondary" type="button">JSONファイルを読み込む</button><input id="jsonFile" type="file" accept=".json,application/json" hidden><button id="print" class="secondary" type="button">印刷／PDF保存</button><button id="clear" class="danger" type="button">入力をリセット</button></div>
 </aside>
-<p class="hint footnote">対応単位：重量（g・kg）、液体（mL・L）、個数（個・本・袋・セットなど）。個数系の単位は同じ単位同士で計算します。保存データはこの端末・ブラウザー内のみで、他の端末とは共有されません。</p>
+<p class="hint footnote">対応単位：重量（g・kg）、液体（mL・L）、個数（個・本・袋・セットなど）。個数系の単位は同じ単位同士で計算します。入力内容は自動保存されません。ページを閉じる前に、必要な内容をJSONファイルに保存してください。</p>
 </main>
 <script>
 const $=id=>document.getElementById(id), yen=n=>Math.round(n).toLocaleString('ja-JP')+' 円';
